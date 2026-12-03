@@ -453,6 +453,7 @@ footer a{display:block;text-decoration:none;padding:4px 0}
 .ficons a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgb(var(--light-rgb)/.3);border-radius:50%;transition:.25s}
 .ficons svg,.wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .copy{margin-top:48px;padding-top:22px;border-top:1px solid rgb(var(--light-rgb)/.12);font-size:13px;opacity:.7}
+.priv{margin:8px 0 0;font-size:12px;opacity:.7;text-align:left}
 
 /* ============================================================
    11. WHATSAPP FLOTANTE (se oculta al llegar a Contacto y al pie)
@@ -748,6 +749,7 @@ html:not(.js) .cgrid{grid-template-columns:1fr}
 <div><p class="ftitle">Contacto</p><div class="ficons"><a id="fWa" href="https://wa.me/5491121597117" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 9.5c.3 1.6 2.4 3.9 4.9 4.6l1.1-1.2-1.8-1-.9.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.9-1-1.8L9 9.5z"/></svg></a><a id="fIg" href="https://instagram.com/espaciomada.ar" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a><a id="fMail" href="mailto:somos.espaciomada@gmail.com" aria-label="Correo electrónico" title="Correo electrónico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></div></div>
 </div>
 <div class="copy">© <span id="yr"></span> MADA. Todos los derechos reservados.</div>
+<p class="priv">Usamos Google Analytics y Cloudflare Web Analytics para saber cuántas personas visitan el sitio y mejorarlo.</p>
 </div></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Galería de fotos" data-aria="Galería de fotos">
@@ -1058,7 +1060,8 @@ const EN={
 "Revisá el correo: dejalo vacío o escribilo completo.":"Check the email: leave it empty or enter it in full.",
 "El estudio en números.":"The studio in numbers.",
 "Cambiar a modo oscuro":"Switch to dark mode",
-"Se abrirá tu aplicación de correo con la consulta lista. Si no pasa nada, escribinos a":"Your email app should open with the message ready. If nothing happens, write to us at"
+"Se abrirá tu aplicación de correo con la consulta lista. Si no pasa nada, escribinos a":"Your email app should open with the message ready. If nothing happens, write to us at",
+"Usamos Google Analytics y Cloudflare Web Analytics para saber cuántas personas visitan el sitio y mejorarlo.":"We use Google Analytics and Cloudflare Web Analytics to know how many people visit the site and to improve it."
 };
 const META={es:["MADA — Arquitectura, construcción y desarrollos inmobiliarios","Construimos tus ideas, sea cual sea el desafío. Arquitectura, construcción y desarrollos inmobiliarios. Dúplex en venta y alquiler en Añelo, Neuquén."],en:["MADA — Architecture, construction and real estate development","We build your ideas, whatever the challenge. Architecture, construction and real estate development. Duplexes for sale and rent in Añelo, Neuquén."]};
 let lang="es";
@@ -1360,6 +1363,20 @@ setTimeout(function(){
   for(var i=0;i<rv.length;i++){var r=rv[i].getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)visto=true}
   if(!window.__rv||(visto&&!hecho))document.documentElement.classList.remove("rv-on");
 },2500);
+</script>
+<script>
+/* Medición de consultas: cada clic en un enlace de WhatsApp o de correo se registra en Google Analytics
+   como evento "generate_lead", con el canal (whatsapp/correo) y desde dónde se hizo la consulta. */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="mailto:"]');
+  if(!a||typeof gtag!=="function")return;
+  var canal=a.href.indexOf("wa.me")>-1?"whatsapp":"correo";
+  var tarjeta=a.closest("article");
+  var titulo=tarjeta&&tarjeta.querySelector("h3");
+  var seccion=a.closest("section[id]");
+  var origen=a.closest("#fmsg")?"formulario":a.closest("footer")?"pie":a.classList.contains("wa")?"boton flotante":a.id==="cWaBtn"?"contacto":titulo?titulo.textContent.trim():seccion?seccion.id:"otro";
+  gtag("event","generate_lead",{metodo:canal,origen:origen,seccion:seccion?seccion.id:"",telefono:canal==="whatsapp"?(a.href.match(/wa\.me\/(\d+)/)||[])[1]||"":""});
+},true);
 </script>
 </body>
 </html>
