@@ -304,9 +304,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
 .tst.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:0;padding:0;overflow:hidden}
 .tst.feat .tph{min-height:0;background:var(--ph-to) center 20%/cover no-repeat}
-.tst.feat .tbody{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 36px}
-.tst.feat .qm{display:block;height:28px;font:400 64px/1 Georgia,"Times New Roman",serif;color:var(--accent)}
-.tst.feat blockquote{font-size:clamp(16px,1.4vw,18px);line-height:1.6}
+.tst.feat .tbody{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 32px}
+.tst.feat .qm{display:block;height:24px;font:400 56px/1 Georgia,"Times New Roman",serif;color:var(--accent)}
+.tst.feat blockquote{font-size:clamp(15px,1.2vw,17px);line-height:1.55}
+.tst.feat.rev{grid-template-columns:minmax(0,5fr) minmax(0,2fr)}
+.tst.feat.rev .tph{order:2}
 .tst.feat figcaption{display:flex;align-items:center;gap:12px;padding-top:14px;margin-top:2px;border-top:1px solid var(--line)}
 .tst figcaption .av{flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);border-radius:50%;font:500 16px var(--display);color:var(--label)}
 .tst .who{min-width:0}
@@ -504,8 +506,8 @@ footer a{display:block;text-decoration:none;padding:4px 0}
   .tgrid,.row{grid-template-columns:1fr}
   .lvl.one .tgrid{grid-template-columns:1fr}
   .tests{grid-template-columns:1fr}
-  .tst.feat{grid-template-columns:1fr}
-  .tst.feat .tph{aspect-ratio:16/7}
+  .tst.feat,.tst.feat.rev{grid-template-columns:1fr}
+  .tst.feat .tph,.tst.feat.rev .tph{aspect-ratio:16/7;order:0}
   .tst.feat .tbody{padding:22px 20px;gap:10px}
   .lvlab{gap:12px}
   .lvlab span{padding:8px 12px;font-size:11px;letter-spacing:.1em}
@@ -1122,7 +1124,7 @@ $("#props").innerHTML=(PROPIEDADES.length?PROPIEDADES:[PROP_EJEMPLO("Venta"),PRO
 <script>
 const TEST_EJEMPLO={texto:"Espacio reservado para el testimonio de un cliente.",autor:"Nombre y apellido",proyecto:"Proyecto / ubicación",vacio:true};
 const parr=x=>esc(x).split("\n\n").map(y=>`<p>${y}</p>`).join("");
-$("#tests").innerHTML=[...TESTIMONIOS,...Array(Math.max(0,3-TESTIMONIOS.length)).fill(TEST_EJEMPLO)].map(t=>t.destacado?`<figure class="tst feat"><div class="tph" aria-hidden="true" data-bg="${esc(t.foto)}"></div><div class="tbody"><span class="qm" aria-hidden="true">“</span><blockquote>${parr(t.texto)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(t.autor.charAt(0))}</span><div class="who"><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></div></figcaption></div></figure>`:`<figure class="tst${t.vacio?" empty":""}${t.foto?" pic":""}">${t.vacio?`<blockquote>${esc(t.texto)}</blockquote><figcaption><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></figcaption>`:`${t.foto?`<div class="tph" aria-hidden="true" data-bg="${esc(t.foto)}"></div>`:""}<div class="tbody"><blockquote>${parr(t.texto)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(t.autor.charAt(0))}</span><div class="who"><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></div></figcaption></div>`}</figure>`).join("");
+$("#tests").innerHTML=[...TESTIMONIOS,...Array(Math.max(0,3-TESTIMONIOS.length)).fill(TEST_EJEMPLO)].map((t,i)=>(t.destacado||t.foto)?`<figure class="tst feat${i%2?" rev":""}"><div class="tph" aria-hidden="true" data-bg="${esc(t.foto)}"></div><div class="tbody"><span class="qm" aria-hidden="true">“</span><blockquote>${parr(t.texto)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(t.autor.charAt(0))}</span><div class="who"><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></div></figcaption></div></figure>`:`<figure class="tst${t.vacio?" empty":""}${t.foto?" pic":""}">${t.vacio?`<blockquote>${esc(t.texto)}</blockquote><figcaption><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></figcaption>`:`${t.foto?`<div class="tph" aria-hidden="true" data-bg="${esc(t.foto)}"></div>`:""}<div class="tbody"><blockquote>${parr(t.texto)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(t.autor.charAt(0))}</span><div class="who"><b>${esc(t.autor)}</b><span>${esc(t.proyecto||"")}</span></div></figcaption></div>`}</figure>`).join("");
 /* Carga diferida: las fotos de tarjetas y equipo se piden recién cuando están por aparecer en pantalla */
 try{
   const cargar=e=>{if(e.dataset.bg){e.style.backgroundImage=`url('${e.dataset.bg}')`;e.removeAttribute("data-bg")}};
