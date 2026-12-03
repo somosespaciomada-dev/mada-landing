@@ -47,6 +47,7 @@ const PROPIEDADES=[
 /* operacion: "Venta" | "Alquiler" | "Venta de pozo" | "Venta / Alquiler" · estado (opcional): "pronto" → etiqueta "Próximamente" */
  {operacion:"Venta / Alquiler",titulo:"Dúplex amoblados — Complejo Raíces",ubicacion:"Añelo, Neuquén",descripcion:"2 unidades amobladas, en venta o alquiler.",caracteristicas:["57 m²", "Dúplex", "3 ambientes", "2 dormitorios", "2 baños completos", "Gas natural y red cloacal", "Amoblado", "Aire acondicionado"],foto:"img/raices-dormitorio.jpg",instagram:[{"url": "https://www.instagram.com/reel/DY-EA12OnXc/", "tipo": "reel", "fecha": "2026-05-30"}]},
  {operacion:"Venta de pozo",titulo:"Dúplex en pozo — Complejo Raíces",ubicacion:"Añelo, Neuquén",descripcion:"4 unidades en venta de pozo.",caracteristicas:["57 m²", "Dúplex", "3 ambientes", "2 dormitorios", "2 baños completos", "Gas natural y red cloacal", "Aire acondicionado"],foto:"img/raices-pozo.jpg",instagram:[{"url": "https://www.instagram.com/reel/DY-EA12OnXc/", "tipo": "reel", "fecha": "2026-05-30"}]},
+ {operacion:"Venta de terreno",titulo:"Terreno en Añelo",ubicacion:"Añelo, Neuquén",descripcion:"Terreno en venta. Requiere desmalezado y desmonte.",caracteristicas:["Terreno", "A desmalezar"],foto:"img/terreno-anelo.jpg"},
  {operacion:"Alquiler",estado:"pronto",titulo:"Dúplex amoblados — Los Álamos",ubicacion:"Añelo, Neuquén",descripcion:"2 unidades en alquiler. Próximamente: están en construcción.",caracteristicas:["64 m²", "Dúplex", "3 ambientes", "2 dormitorios", "2 baños completos", "Gas natural y red cloacal", "Amoblado", "Aire acondicionado"],foto:"img/alamos.webp"}
 ];
 const TESTIMONIOS=[
@@ -405,6 +406,7 @@ button.igc{background:none;font-family:inherit;cursor:pointer}
 /* Un color por operación: Venta = azul marca · Alquiler = naranja · Venta / Alquiler = azul acero · Venta de pozo = verde */
 .badge.op-mixto{background:#3f649a;color:var(--white)}
 .badge.op-pozo{background:#2d7566;color:var(--white)}
+.badge.op-terreno{background:#8a5a3c;color:var(--white)}
 .badge.alq,.badge.st-obra{background:var(--accent);color:var(--on-accent)}
 .badge.st-pronto{background:rgb(var(--navy-rgb)/.82);border:1px solid rgb(var(--light-rgb)/.55);padding:4px 11px}
 .draft{font-size:13px;color:var(--muted);margin-top:28px;border-left:2px solid var(--accent);padding-left:14px}
@@ -716,8 +718,8 @@ html:not(.js) .cgrid{grid-template-columns:1fr}
 
 <section class="band navy" id="propiedades"><div class="wrap">
 <div class="eyebrow">Inmobiliaria</div>
-<h2>Propiedades en Añelo.</h2>
-<p class="lead">Dúplex en venta y alquiler en Añelo, Neuquén. Consultanos por disponibilidad y condiciones.</p>
+<h2>Terrenos y propiedades en Añelo.</h2>
+<p class="lead">Terrenos, dúplex en venta de pozo y dúplex en venta y alquiler en Añelo, Neuquén. Consultanos por disponibilidad y condiciones.</p>
 <div class="props" id="props"></div>
 </div></section>
 
@@ -833,6 +835,8 @@ const EN={
 "Conocé nuestros servicios":"Explore our services",
 "Propiedades en Añelo":"Properties in Añelo",
 "Propiedades en Añelo.":"Properties in Añelo.",
+"Terrenos y propiedades en Añelo.":"Land and properties in Añelo.",
+"Terrenos, dúplex en venta de pozo y dúplex en venta y alquiler en Añelo, Neuquén. Consultanos por disponibilidad y condiciones.":"Land, off-plan duplexes and duplexes for sale and rent in Añelo, Neuquén. Ask us about availability and terms.",
 "Sobre MADA":"About MADA",
 "Un solo equipo, de la idea a la entrega.":"One team, from idea to delivery.",
 "MADA es una empresa dedicada al diseño, la construcción y el desarrollo de proyectos inmobiliarios. Acompañamos a cada cliente en todas las etapas: planificación, ejecución y entrega.":"MADA is a company dedicated to the design, construction and development of real estate projects. We support each client at every stage: planning, execution and delivery.",
@@ -995,6 +999,11 @@ const EN={
 "Nos llamaron por problemas de humedad en el interior y el origen del problema estaba en la azotea: tenía filtraciones, membranas muy antiguas y muros con revoques deteriorados. Hicimos el diagnóstico, la reparación de muros y grietas, el recambio y refuerzo de las membranas y un sellado final con membrana en pasta. Además realizamos arreglos menores en el interior y el acceso: recambio de sintenax, artefactos de iluminación e instalación de un aire acondicionado.":"They called us about dampness problems inside, and the source was the flat roof: it had leaks, very old membranes and walls with deteriorated plaster. We did the diagnosis, the repair of walls and cracks, the replacement and reinforcement of the membranes and a final seal with liquid membrane. We also did minor work inside and at the entrance: replacing the vinyl flooring, lighting fixtures and installing an air conditioner.",
 "Venta / Alquiler":"Sale / Rent",
 "Venta de pozo":"Off-plan sale",
+"Venta de terreno":"Land for sale",
+"Terreno en Añelo":"Land in Añelo",
+"Terreno en venta. Requiere desmalezado y desmonte.":"Land for sale. Requires weeding and clearing.",
+"Terreno":"Land",
+"A desmalezar":"Needs clearing",
 "Dúplex amoblados — Complejo Raíces":"Furnished duplexes — Complejo Raíces",
 "Dúplex en pozo — Complejo Raíces":"Off-plan duplexes — Complejo Raíces",
 "Dúplex amoblados — Los Álamos":"Furnished duplexes — Los Álamos",
@@ -1134,7 +1143,7 @@ $("#projects").innerHTML=PROYECTOS.map((p,i)=>{
 
 </script>
 <script>
-const OPCLASE={"Venta":"op-venta","Alquiler":"alq","Venta / Alquiler":"op-mixto","Venta de pozo":"op-pozo"};
+const OPCLASE={"Venta":"op-venta","Alquiler":"alq","Venta / Alquiler":"op-mixto","Venta de pozo":"op-pozo","Venta de terreno":"op-terreno"};
 const PROP_EJEMPLO=op=>({operacion:op,titulo:"Dúplex — título a definir",ubicacion:"Añelo, Neuquén",descripcion:"Descripción provisional. Completar con datos reales.",caracteristicas:["Característica 1","Característica 2","Característica 3"],foto:""});
 $("#props").innerHTML=(PROPIEDADES.length?PROPIEDADES:[PROP_EJEMPLO("Venta"),PROP_EJEMPLO("Alquiler")]).map(p=>`<article class="card prop rv"><div class="ph${p.foto?" has":""}" data-label="Foto de la propiedad"${bg(p.foto)}><span class="badge${OPCLASE[p.operacion]?" "+OPCLASE[p.operacion]:""}">${esc(p.operacion)}</span>${{pronto:"Próximamente",obra:"En obra"}[p.estado]?`<span class="badge right st-${esc(p.estado)}">${{pronto:"Próximamente",obra:"En obra"}[p.estado]}</span>`:""}</div><div class="body"><span class="meta">${esc(p.ubicacion)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.descripcion)}</p><ul>${p.caracteristicas.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>${igs(p).length?`${igBox(igs(p)[0].url,p.titulo)}`:""}<a class="btn solid" target="_blank" rel="noopener" href="${wa("Hola MADA, quiero consultar por: "+p.titulo+" ("+p.operacion+") en "+p.ubicacion,CONFIG.whatsappPropiedades)}">Consultar por WhatsApp</a></div></article>`).join("");
 
